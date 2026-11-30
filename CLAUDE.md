@@ -15,7 +15,7 @@ npm run preview  # serve the built dist/
 ```
 
 - There is no lint, typecheck or test script. `npm run build` is the only automated check; it does not typecheck `.astro` frontmatter.
-- Dependencies are deliberately minimal: `astro` plus two `@fontsource-variable/*` font packages. No Tailwind, GSAP or icon packages; icons are inline SVG and motion is CSS plus one IntersectionObserver. Flag before adding anything.
+- Dependencies are deliberately minimal: `astro` plus two `@fontsource-variable/*` font packages. No Tailwind, GSAP or icon packages; icons are inline SVG and motion is CSS plus one IntersectionObserver and the hero terminal's small typing script. Flag before adding anything.
 - `.claude/launch.json` (config `portfolio-dev`, port 4321) is only the desktop app's preview launcher. It is untracked.
 
 ## Content: one source, mirrored from the CV
@@ -41,11 +41,13 @@ npm run preview  # serve the built dist/
 ## Theming and progressive enhancement
 
 - Design tokens are in `src/styles/global.css`: dark on `:root`, light under `:root[data-theme='light']`. Components use `var(--token)` only, no raw colours. Text pairs were verified at >= 4.5:1 in both themes; recheck if you change tokens.
+- `--accent` is the RZ logo's green: `#3ddc97` dark (the logo's own value), `#0b7a5e` light. The logo's light green `#0F8B6E` is only ~4.1:1 on `--bg`, so the light theme uses this darker shade of the same hue (>= 4.8:1 on every light background, 5.3:1 for white `--on-accent` text). `--accent-soft` (0.12 alpha dark, 0.09 light) and `--accent-line` (0.45) use the same RGB. The logo's source files live outside the repo in `~/Desktop/RZ Logo/exports/`: `public/favicon.svg`, `public/favicon.ico` (16/32/48, linked with `sizes="32x32"` so browsers that support SVG still choose the SVG) and `public/apple-touch-icon.png` are copied from there unchanged, and the header mark in `Header.astro` is the `rz-prompt` shape inlined with `currentColor` plus a `--accent` cursor. If the accent changes, also redo `og-image.png` (below); the favicon and touch icon keep the logo's `#3DDC97`.
 - `Base.astro` runs an inline head script before paint: it swaps `html.no-js` for `html.js` and sets `data-theme` from `localStorage` (guarded). `ThemeToggle.astro` flips and persists it. The `theme-color` hex values (`#0b0d10` dark, `#fafaf9` light) are duplicated in both files and must match `--bg`.
 - `.no-js` / `.js` gate JS-only UI (theme toggle, menu button) and the header's no-JS layout in `Header.astro`.
 - Scroll reveal: elements with `data-reveal` (optional `--reveal-delay`) are hidden only while `html.reveal-on` is set, which an end-of-body inline script in `Base.astro` adds (skipped for reduced motion or no IntersectionObserver); it then adds `.is-visible` on intersect. Put `data-reveal` on wrapper elements, not on elements with their own hover `transform`.
 - `Header.astro` also holds the scrollspy (`aria-current="location"`) and mobile menu scripts; they rely on `[data-nav-link]` hashes matching section ids.
 - `SignalLine.astro` builds its hero SVG path at build time from a seeded PRNG (deterministic); the draw animation is CSS-only and renders its final state under reduced motion.
+- `TerminalBackdrop.astro` is the fake `riccardo_zuliani@portfolio:~$` session in the hero. Its outputs are built from `profile.ts` (role, project titles slugified up to any `:`, the first skill group), and the jokes are hard-coded there. From 64rem it is an absolutely positioned, faded backdrop behind the hero text (`z-index: -1` inside the hero's `isolation`), and its DOM position in `Hero.astro` doesn't matter. Below 64rem it can't sit under the text without hurting readability, so it sits in flow under the hero content as a fixed-height (13rem) window that bottom-anchors lines so new ones push old ones up. Its own module script types the commands, then types `clear` and loops. Under `html.js` with motion allowed, lines not yet shown are `visibility: hidden` on desktop (keeps the box size, so the masks stay put) and `display: none` on mobile (gives the scroll effect). With reduced motion or no JS the whole session renders statically. Keep output lines short enough not to wrap on a 375px phone.
 
 ## Assets and deploy
 

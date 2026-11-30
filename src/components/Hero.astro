@@ -1,10 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import SignalLine from './SignalLine.astro';
+import TerminalBackdrop from './TerminalBackdrop.astro';
 import { cv, profile, socials } from '../data/profile';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <TerminalBackdrop />
   <div class="container inner">
     <p class="eyebrow" data-reveal>
       <span class="rule" aria-hidden="true"></span>
@@ -50,18 +52,6 @@ import { cv, profile, socials } from '../data/profile';
     isolation: isolate;
     overflow: clip;
     padding-top: clamp(3.5rem, 2rem + 7vw, 7.5rem);
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 85% 75% at 25% 15%, #000 15%, transparent 75%);
   }
 
   .hero::after {

@@ -9,12 +9,11 @@
   --border-strong: #35404c;
   --text: #e7eaee;
   --text-muted: #9aa4b2;
-  --accent: #4fe3c1;
-  --accent-strong: #7ff0d5;
+  --accent: #3ddc97;
+  --accent-strong: #7ce9b8;
   --on-accent: #04110d;
-  --accent-soft: rgb(79 227 193 / 0.12);
-  --accent-line: rgb(79 227 193 / 0.45);
-  --grid-line: rgb(255 255 255 / 0.045);
+  --accent-soft: rgb(61 220 151 / 0.12);
+  --accent-line: rgb(61 220 151 / 0.45);
   --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 16px 32px -20px rgb(0 0 0 / 0.7);
 
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -68,12 +67,11 @@
   --border-strong: #c3cac6;
   --text: #0f1419;
   --text-muted: #4a5561;
-  --accent: #0f766e;
-  --accent-strong: #115e59;
+  --accent: #0b7a5e;
+  --accent-strong: #08614a;
   --on-accent: #ffffff;
-  --accent-soft: rgb(15 118 110 / 0.09);
-  --accent-line: rgb(15 118 110 / 0.45);
-  --grid-line: rgb(15 20 25 / 0.06);
+  --accent-soft: rgb(11 122 94 / 0.09);
+  --accent-line: rgb(11 122 94 / 0.45);
   --shadow: 0 1px 2px rgb(15 20 25 / 0.06), 0 16px 28px -20px rgb(15 20 25 / 0.28);
 }
 

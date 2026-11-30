@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Riccardo Zuliani's personal portfolio: a one-page static Astro 7 site (no UI framework, zero framework JS) served by GitHub Pages as the user site `https://zulle09.github.io`. Node >= 22.12.
+Riccardo Zuliani's personal portfolio: a one-page static Astro 7 site (no UI framework, zero framework JS) served by GitHub Pages on the custom domain `https://riccardozuliani.com` (`zulle09.github.io` redirects there). Node >= 22.12.
 
 ## Commands
 
@@ -51,7 +51,8 @@ npm run preview  # serve the built dist/
 
 - Fonts are self-hosted via `@fontsource-variable/*` imports in `Base.astro` (families `'Space Grotesk Variable'`, `'JetBrains Mono Variable'`).
 - The portrait `src/assets/riccardo.jpg` is pre-cropped to 4:5 (1200x1500) and rendered with `<Picture>` from `astro:assets` in `About.astro`.
-- Deploy: `.github/workflows/deploy.yml` (`withastro/action`) on push to `main`. The repo's Pages source must be set to "GitHub Actions". `astro.config.mjs` sets `site` and no `base` because this is a user-site repo.
+- Deploy: `.github/workflows/deploy.yml` (`withastro/action`) on push to `main`. The repo's Pages source must be set to "GitHub Actions". `astro.config.mjs` sets `site` to the custom domain and no `base` because this is a user-site repo.
+- Custom domain: DNS is managed at Hostinger (apex A records to GitHub Pages' 185.199.108–111.153, `www` CNAME). The domain is set in the repo's Settings → Pages; with an Actions deploy a `public/CNAME` file is not used. The contact address `info@riccardozuliani.com` depends on the domain's MX records at Hostinger.
 - The `gh` CLI on this machine is logged in as a different account (`theitalianelixirdev`) than the repo owner (`zulle09`); confirm before any `gh` write.
 - `public/og-image.png` (1200x630) is a static link-preview image referenced by the `og:image`/`twitter:image` tags in `Base.astro`. It was rendered once outside the repo (SVG with text converted to paths from the project's fonts, rasterised with the `sharp` that Astro bundles), so there is no generator script. Redo it by hand if the name, role or accent colour changes; social platforms cache previews, so a changed image may take a while to show.
 - Not implemented: sitemap, contact form.

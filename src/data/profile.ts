@@ -60,7 +60,8 @@ export interface SkillGroup {
 export const profile = {
   name: 'Riccardo Zuliani',
   role: 'Machine Learning Engineer',
-  email: 'riccardo.zuliani99@gmail.com',
+  email: 'info@riccardozuliani.com',
+  activity: 'Software development & AI solutions',
   description:
     'Portfolio of Riccardo Zuliani, a Machine Learning Engineer working on deep learning, time-series anomaly detection, computer vision and LLM-based agents.',
   tagline:

@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -57,6 +59,17 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Partner {
+  name: string;
+  role: string;
+  location: string;
+  project: string;
+  projectDescription: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  link: { label: string; href: string };
+}
+
 export const profile = {
   name: 'Riccardo Zuliani',
   role: 'Machine Learning Engineer',
@@ -84,6 +97,7 @@ export const navItems: NavItem[] = [
   { label: 'Projects', href: '#projects' },
   { label: 'Education', href: '#education' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Partners', href: '#partners' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -291,5 +305,24 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Spoken languages',
     items: ['Italian (native)', 'English (B2+, upper-intermediate)'],
+  },
+];
+
+export const partners: Partner[] = [
+  {
+    name: 'Davide Cecchel',
+    role: 'Natural bodybuilding coach & personal trainer',
+    location: 'Treviso, Italy',
+    project: 'Training Hub',
+    projectDescription: 'Coaching SaaS for strength coaches and athletes.',
+    link: { label: 'Instagram @dcshapemastery', href: 'https://www.instagram.com/dcshapemastery/' },
+  },
+  {
+    name: 'Enton Qesari',
+    role: 'Private chef & founder, The Italian Elixir',
+    location: 'Treviso, Italy',
+    project: 'THIE platform',
+    projectDescription: 'Quoting, bookings and operations for a culinary hospitality business.',
+    link: { label: 'theitalianelixir.com', href: 'https://www.theitalianelixir.com/' },
   },
 ];

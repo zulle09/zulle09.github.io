@@ -7,13 +7,15 @@ import { navItems, profile } from '../data/profile';
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="#top" aria-label={`${profile.name}, back to top`}>
-      <svg class="brand-mark" viewBox="14 31 72 38" aria-hidden="true" focusable="false">
-        <rect x="14" y="31" width="8" height="38" fill="currentColor"></rect>
-        <path d="M18 53Q18 35 36 35" fill="none" stroke="currentColor" stroke-width="8"></path>
-        <polygon
-          points="42,31 66,31 66,39 52,61 66,61 66,69 42,69 42,61 56,39 42,39"
-          fill="currentColor"></polygon>
-        <rect class="brand-cursor" x="74" y="31" width="12" height="38"></rect>
+      <svg class="brand-mark" viewBox="17 27 67 46" aria-hidden="true" focusable="false">
+        <path
+          d="M22 68V48Q22 32 38 32H62L40 68H62"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <rect class="brand-cursor" x="72" y="28" width="11" height="44"></rect>
       </svg>
       <span class="brand-name">{profile.name}</span>
     </a>
@@ -82,7 +84,7 @@ import { navItems, profile } from '../data/profile';
   .brand-mark {
     flex: none;
     width: auto;
-    height: 1.375rem;
+    height: 1.5rem;
     overflow: visible;
     color: var(--text);
   }

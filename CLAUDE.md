@@ -57,6 +57,7 @@ npm run preview  # serve the built dist/
 - Custom domain: DNS is managed at Hostinger (apex A records to GitHub Pages' 185.199.108–111.153, `www` CNAME). The domain is set in the repo's Settings → Pages; with an Actions deploy a `public/CNAME` file is not used. The contact address `info@riccardozuliani.com` depends on the domain's MX records at Hostinger.
 - The `gh` CLI on this machine is logged in as a different account (`theitalianelixirdev`) than the repo owner (`zulle09`); confirm before any `gh` write.
 - `public/og-image.png` (1200x630) is a static link-preview image referenced by the `og:image`/`twitter:image` tags in `Base.astro`. There is no generator script: it was last drawn on a 1200x630 canvas in the dev-server page (so the self-hosted variable fonts are loaded), saved via a throwaway local receiver, and palette-compressed with the `sharp` that Astro bundles. Converting text to paths with Astro's `fontkitten` does not work, as it cannot instance the variable woff2 fonts at other weights. Redo it by hand if the name, role or accent colour changes; social platforms cache previews, so a changed image may take a while to show.
+- `public/email/banner.png` (3168x792) is not used by the site: it is the externally linked banner at `https://riccardozuliani.com/email/banner.png` (e.g. for email), copied unchanged from `~/Desktop/Banner LinkedIn · 1584 × 396@2x.png`. Keep the path stable.
 - Not implemented: sitemap, contact form.
 
 ## Gotchas

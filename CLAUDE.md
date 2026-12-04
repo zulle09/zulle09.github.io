@@ -22,12 +22,11 @@ npm run preview  # serve the built dist/
 
 - All copy lives in `src/data/profile.ts` (profile, nav, socials, CV link, experience, projects, education, skills). Components only render it, so content changes go there.
 - The CV's source of truth is outside this repo: `~/Github Project/New_CV_Zuliani_Riccardo/riccardo_zuliani_resume.tex`. Keep `profile.ts` in sync with it (wording is near-verbatim; project descriptions are trimmed to noun phrases).
-- `public/Riccardo_Zuliani_CV.pdf` is a snapshot of that `.tex` with the Mobile line removed. Regenerate after CV edits and confirm the output has no phone number:
+- `public/Riccardo_Zuliani_CV.pdf` is published exactly as Riccardo supplies it, phone number included. That is his decision (2026-12-04); earlier versions were built from the `.tex` with the Mobile line stripped, so don't strip it again. The 2026-12-04 file was a separate export, not built from the `.tex`: it has no THIE job and lists older projects, so it does not match `profile.ts`. To publish a new build of the `.tex` instead:
 
   ```bash
-  cd ~/"Github Project/New_CV_Zuliani_Riccardo" && tmp=$(mktemp -d) && sed -E 's|Mobile: \\href\{tel:[^}]*\}\{[^}]*\}||' riccardo_zuliani_resume.tex > "$tmp/resume.tex" && (cd "$tmp" && pdflatex -interaction=nonstopmode resume.tex >/dev/null) && cp "$tmp/resume.pdf" ~/"Github Project/zulle09.github.io/public/Riccardo_Zuliani_CV.pdf" && rm -r "$tmp"
+  cd ~/"Github Project/New_CV_Zuliani_Riccardo" && tmp=$(mktemp -d) && cp riccardo_zuliani_resume.tex "$tmp/resume.tex" && (cd "$tmp" && pdflatex -interaction=nonstopmode resume.tex >/dev/null) && cp "$tmp/resume.pdf" ~/"Github Project/zulle09.github.io/public/Riccardo_Zuliani_CV.pdf" && rm -r "$tmp"
   ```
-- Privacy rule: the phone number must not appear anywhere on the site or in this repo. The original CV PDF contains it, so never copy that PDF into `src/` or `public/`.
 - Only link to public repos. `github.com/zulle09/{TrainingHub,AI-Bakery-Assistant,StrudelAssistant}` were private (404) on 2026-10-11, so those entries intentionally have no link; check with `curl -IL` first. The GitHub username is `zulle09` (renamed from `zuliani99`, whose profile URL now 404s).
 
 ## Edits that span several files

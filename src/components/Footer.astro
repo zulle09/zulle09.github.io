@@ -1,5 +1,5 @@
 ---
-import { part, profile } from '../data/profile';
+import { profile } from '../data/profile';
 
 const year = new Date().getFullYear();
 ---
@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container inner">
     <p>© {year} {profile.name} · {profile.activity}</p>
-    <p class="meta">{part.number} {part.document} · Built with Astro</p>
+    <p class="meta">Built with Astro</p>
     <a class="top" href="#top">Back to top</a>
   </div>
 </footer>

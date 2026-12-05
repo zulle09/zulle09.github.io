@@ -95,11 +95,6 @@ export const profile = {
   portraitAlt: 'Portrait of Riccardo Zuliani in a blue suit and a navy patterned tie',
 } as const;
 
-export const part = {
-  number: 'RZ-09',
-  document: 'Datasheet',
-} as const;
-
 // The hero's pin diagram, numbered like a DIP package: 1-5 down the left side, 6-10 up the right.
 export const pinout: { inputs: Pin[]; outputs: Pin[] } = {
   inputs: [

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { navItems, part, profile } from '../data/profile';
+import { navItems, profile } from '../data/profile';
 ---
 
 <header class="site-header">
@@ -18,7 +18,6 @@ import { navItems, part, profile } from '../data/profile';
         <rect class="brand-cursor" x="72" y="28" width="11" height="44"></rect>
       </svg>
       <span class="brand-name">{profile.name}</span>
-      <span class="brand-part" aria-hidden="true">{part.number}</span>
     </a>
 
     <nav id="site-nav" class="nav" aria-label="Primary" data-nav>
@@ -114,18 +113,8 @@ import { navItems, part, profile } from '../data/profile';
     }
   }
 
-  .brand-name,
-  .brand-part {
+  .brand-name {
     display: none;
-  }
-
-  .brand-part {
-    padding: 0.0625rem 0.375rem;
-    border: 1px solid var(--border-strong);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
   }
 
   .actions {
@@ -280,12 +269,6 @@ import { navItems, part, profile } from '../data/profile';
 
     .nav a[aria-current='location']::after {
       transform: scaleX(1);
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .brand-part {
-      display: inline;
     }
   }
 </style>

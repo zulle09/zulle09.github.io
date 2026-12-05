@@ -2,19 +2,11 @@
 import Icon from './Icon.astro';
 import Pinout from './Pinout.astro';
 import SignalLine from './SignalLine.astro';
-import { applications, cv, part, profile, socials } from '../data/profile';
-
-const revised = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+import { applications, cv, profile, socials } from '../data/profile';
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container">
-    <p class="docline label" data-reveal>
-      <span class="part">{part.number}</span>
-      <span>{part.document}</span>
-      <span>Revised {revised}</span>
-    </p>
-
     <div class="front">
       <div class="intro">
         <h1 id="hero-title" data-reveal style="--reveal-delay: 50ms">{profile.name}</h1>
@@ -68,27 +60,13 @@ const revised = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'n
 
 <style>
   .hero {
-    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
     padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
-  }
-
-  .docline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .part {
-    color: var(--text);
-    font-weight: 600;
   }
 
   .front {
     display: grid;
     gap: var(--space-12);
-    padding-top: clamp(2rem, 1rem + 4vw, 4rem);
   }
 
   .intro {

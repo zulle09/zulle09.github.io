@@ -1,9 +1,9 @@
 ---
-import { part, pinout, type Pin } from '../data/profile';
+import { pinout, type Pin } from '../data/profile';
 
 const isPower = (pin: Pin) => pin.name === 'VCC' || pin.name === 'GND';
 
-// Power pins light first, then the inputs, then the outputs: one pass of the signal through the part.
+// Power pins light first, then the inputs, then the outputs: one pass of the signal through the chip.
 const delayFor = (pin: Pin, position: number, side: 'in' | 'out') => {
   if (isPower(pin)) return 200;
   return side === 'in' ? 550 + position * 110 : 1350 + (position - 1) * 110;
@@ -40,7 +40,6 @@ const delayFor = (pin: Pin, position: number, side: 'in' | 'out') => {
           stroke-linejoin="round"></path>
         <rect class="chip-cursor" x="72" y="28" width="11" height="44"></rect>
       </svg>
-      <span class="chip-part">{part.number}</span>
     </div>
 
     <ol class="pins pins-out" aria-label="Outputs">
@@ -60,7 +59,7 @@ const delayFor = (pin: Pin, position: number, side: 'in' | 'out') => {
     </ol>
   </div>
   <figcaption class="caption">
-    <strong>Figure 1.</strong> {part.number} pin configuration, top view: what goes in on the left, what ships
+    <strong>Figure 1.</strong> Pin configuration, top view: what goes in on the left, what ships
     on the right.
   </figcaption>
 </figure>
@@ -222,14 +221,6 @@ const delayFor = (pin: Pin, position: number, side: 'in' | 'out') => {
     fill: var(--brand);
   }
 
-  .chip-part {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    writing-mode: vertical-rl;
-  }
-
   @media (min-width: 30rem) {
     .package {
       --lead: 1.5rem;
@@ -250,11 +241,6 @@ const delayFor = (pin: Pin, position: number, side: 'in' | 'out') => {
 
     .chip-mark {
       width: 3rem;
-    }
-
-    .chip-part {
-      font-size: var(--text-sm);
-      writing-mode: horizontal-tb;
     }
   }
 

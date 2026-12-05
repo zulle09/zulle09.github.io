@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
+import Sheet from './Sheet.astro';
 import { partners } from '../data/profile';
 
 const initials = (name: string) =>
@@ -11,87 +12,74 @@ const initials = (name: string) =>
     .slice(0, 2);
 ---
 
-<section class="section" id="partners" aria-labelledby="partners-title">
-  <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">
-        <span class="index" aria-hidden="true">06</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span>Partners</span>
-      </p>
-      <h2 id="partners-title" class="section-title">Who I’m building with.</h2>
-    </div>
+<Sheet id="partners" label="Field deployments">
+  <ul class="grid">
+    {
+      partners.map((partner, position) => (
+        <li class="partner" data-reveal style={`--reveal-delay: ${position * 50}ms`}>
+          <div class="person">
+            {partner.image ? (
+              <Picture
+                class="avatar"
+                src={partner.image}
+                alt={partner.imageAlt ?? partner.name}
+                widths={[96, 192]}
+                sizes="96px"
+                formats={['avif', 'webp']}
+                pictureAttributes={{ class: 'avatar-frame' }}
+              />
+            ) : (
+              <span class="avatar monogram" aria-hidden="true">
+                {initials(partner.name)}
+              </span>
+            )}
+            <div>
+              <h3>{partner.name}</h3>
+              <p class="role">{partner.role}</p>
+              <p class="location">{partner.location}</p>
+            </div>
+          </div>
 
-    <ul class="grid">
-      {
-        partners.map((partner, position) => (
-          <li data-reveal style={`--reveal-delay: ${position * 50}ms`}>
-            <article class="card">
-              <div class="person">
-                {partner.image ? (
-                  <Picture
-                    class="avatar"
-                    src={partner.image}
-                    alt={partner.imageAlt ?? partner.name}
-                    widths={[96, 192]}
-                    sizes="96px"
-                    formats={['avif', 'webp']}
-                    pictureAttributes={{ class: 'avatar-frame' }}
-                  />
-                ) : (
-                  <span class="avatar monogram" aria-hidden="true">
-                    {initials(partner.name)}
-                  </span>
-                )}
-                <div>
-                  <h3>{partner.name}</h3>
-                  <p class="role">{partner.role}</p>
-                  <p class="location">{partner.location}</p>
-                </div>
-              </div>
+          <dl class="together">
+            <dt class="label">Together on</dt>
+            <dd>
+              <span class="project">{partner.project}</span>
+              <span class="description">{partner.projectDescription}</span>
+            </dd>
+          </dl>
 
-              <dl class="together">
-                <dt>Together on</dt>
-                <dd>
-                  <span class="project">{partner.project}</span>
-                  <span class="description">{partner.projectDescription}</span>
-                </dd>
-              </dl>
-
-              <a
-                class="link"
-                href={partner.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${partner.link.label}: ${partner.name} (opens in a new tab)`}
-              >
-                <span>{partner.link.label}</span>
-                <Icon name="arrow-up-right" size={16} />
-              </a>
-            </article>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</section>
+          <a
+            class="text-link"
+            href={partner.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${partner.link.label}: ${partner.name} (opens in a new tab)`}
+          >
+            <span>{partner.link.label}</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Sheet>
 
 <style>
   .grid {
     display: grid;
-    gap: var(--space-4);
+    border-top: 2px solid var(--border-strong);
+    border-bottom: 2px solid var(--border-strong);
   }
 
-  .card {
+  .partner {
     display: grid;
     align-content: start;
-    gap: var(--space-6);
-    height: 100%;
-    padding: var(--space-6);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+
+  .partner + .partner {
+    border-top: 1px solid var(--border);
   }
 
   .person {
@@ -111,9 +99,8 @@ const initials = (name: string) =>
 
   .person :global(.avatar) {
     flex: none;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 50%;
+    width: 4rem;
+    height: 4rem;
     border: 1px solid var(--border-strong);
     object-fit: cover;
   }
@@ -122,17 +109,17 @@ const initials = (name: string) =>
     display: grid;
     place-items: center;
     font-family: var(--font-mono);
-    font-size: var(--text-lg);
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--accent);
-    background: var(--bg);
+    background: var(--surface);
   }
 
   h3 {
     font-size: var(--text-lg);
     font-weight: 600;
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .role {
@@ -146,62 +133,39 @@ const initials = (name: string) =>
 
   .together {
     display: grid;
-    gap: var(--space-2);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--border);
-  }
-
-  dt {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+    gap: var(--space-1);
   }
 
   dd {
     display: grid;
-    gap: var(--space-1);
   }
 
   .project {
     font-weight: 600;
-    color: var(--accent);
   }
 
   .description {
     color: var(--text-muted);
   }
 
-  .link {
+  .text-link {
     justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    padding-inline: var(--space-4);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    transition:
-      border-color var(--dur-fast) ease,
-      color var(--dur-fast) ease;
-  }
-
-  .link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
   }
 
   @media (min-width: 48rem) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-6);
     }
 
-    .card {
-      padding: var(--space-8);
+    .partner {
+      padding: var(--space-8) var(--space-8) var(--space-6) 0;
+    }
+
+    .partner + .partner {
+      padding-left: var(--space-8);
+      padding-right: 0;
+      border-top: 0;
+      border-left: 1px solid var(--border);
     }
   }
 </style>

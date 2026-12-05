@@ -33,14 +33,18 @@ export interface ProjectLink {
 }
 
 export interface Project {
-  index: string;
   title: string;
   kicker: string;
   description: string;
   tags: string[];
   links: ProjectLink[];
   glyph: 'graph' | 'cube' | 'chat' | 'wave';
-  size: 'wide' | 'narrow';
+}
+
+export interface Pin {
+  number: number;
+  name: string;
+  description: string;
 }
 
 export interface EducationEntry {
@@ -72,11 +76,11 @@ export interface Partner {
 
 export const profile = {
   name: 'Riccardo Zuliani',
-  role: 'Machine Learning Engineer',
+  role: 'Software Development and AI Solutions',
   email: 'info@riccardozuliani.com',
   activity: 'Software development & AI solutions',
   description:
-    'Portfolio of Riccardo Zuliani, a Machine Learning Engineer working on deep learning, time-series anomaly detection, computer vision and LLM-based agents.',
+    'Portfolio of Riccardo Zuliani: software development and AI solutions, from deep learning, time-series anomaly detection and computer vision to LLM-based agents and deployed web and mobile apps.',
   tagline:
     'I take data-driven solutions from prototype to production: data pipelines, model training, LLM-based agents and RAG assistants, and deployed web and mobile applications.',
   summary: [
@@ -91,6 +95,37 @@ export const profile = {
   portraitAlt: 'Portrait of Riccardo Zuliani in a blue suit and a navy patterned tie',
 } as const;
 
+export const part = {
+  number: 'RZ-09',
+  document: 'Datasheet',
+} as const;
+
+// The hero's pin diagram, numbered like a DIP package: 1-5 down the left side, 6-10 up the right.
+export const pinout: { inputs: Pin[]; outputs: Pin[] } = {
+  inputs: [
+    { number: 1, name: 'DATA', description: 'Sensor streams, time series and datasets' },
+    { number: 2, name: 'DOCS', description: 'Manuals, technical sheets and recipes' },
+    { number: 3, name: 'RULES', description: 'Business workflows and requirements' },
+    { number: 4, name: 'IMAGES', description: 'Photos and video for computer vision' },
+    { number: 5, name: 'GND', description: 'Based in Italy' },
+  ],
+  outputs: [
+    { number: 10, name: 'VCC', description: 'Runs on espresso' },
+    { number: 9, name: 'MODELS', description: 'Anomaly detection and vision models' },
+    { number: 8, name: 'AGENTS', description: 'LLM agents and RAG assistants' },
+    { number: 7, name: 'APPS', description: 'Web, PWA and iOS/Android apps' },
+    { number: 6, name: 'DASH', description: 'Dashboards for data and SCADA' },
+  ],
+};
+
+export const applications: string[] = [
+  'Motorsport engine telemetry',
+  'Industrial SCADA and PLC data',
+  'Hospitality operations',
+  'Coaching and fitness SaaS',
+  'Food e-commerce',
+];
+
 export const navItems: NavItem[] = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
@@ -100,6 +135,12 @@ export const navItems: NavItem[] = [
   { label: 'Partners', href: '#partners' },
   { label: 'Contact', href: '#contact' },
 ];
+
+export function sectionNumber(id: string): number {
+  const position = navItems.findIndex((item) => item.href === `#${id}`);
+  if (position === -1) throw new Error(`No navItems entry for section #${id}`);
+  return position + 1;
+}
 
 export const socials: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/zulle09', icon: 'github' },
@@ -187,7 +228,6 @@ export const experience: ExperienceEntry[] = [
 
 export const projects: Project[] = [
   {
-    index: '01',
     title: 'Active Learning with Dynamical System',
     kicker: 'Master’s thesis',
     description:
@@ -202,10 +242,8 @@ export const projects: Project[] = [
       },
     ],
     glyph: 'graph',
-    size: 'narrow',
   },
   {
-    index: '02',
     title: 'Molino Bertolo: Website, Shop and AI Assistant',
     kicker: 'Full-stack · RAG agent',
     description:
@@ -213,10 +251,8 @@ export const projects: Project[] = [
     tags: ['Next.js', 'PostgreSQL', 'RAG', 'ReAct agent', 'Pinecone', 'OpenAI'],
     links: [],
     glyph: 'chat',
-    size: 'wide',
   },
   {
-    index: '03',
     title: 'Strudel Assistant',
     kicker: 'LLM agent',
     description:
@@ -224,10 +260,8 @@ export const projects: Project[] = [
     tags: ['Hybrid retrieval', 'Pinecone', 'ReAct agent', 'librosa'],
     links: [],
     glyph: 'wave',
-    size: 'wide',
   },
   {
-    index: '04',
     title: 'Silhouette-Based Space Carving',
     kicker: 'Computer vision',
     description:
@@ -237,7 +271,6 @@ export const projects: Project[] = [
       { label: 'Code', href: 'https://github.com/zulle09/Silhouette_Based_Space_Carving', kind: 'code' },
     ],
     glyph: 'cube',
-    size: 'narrow',
   },
 ];
 

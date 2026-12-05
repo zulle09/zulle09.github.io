@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/profile';
+import { part, profile } from '../data/profile';
 
 const year = new Date().getFullYear();
 ---
@@ -7,15 +7,15 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container inner">
     <p>© {year} {profile.name} · {profile.activity}</p>
-    <p class="meta">Built with Astro</p>
+    <p class="meta">{part.number} {part.document} · Built with Astro</p>
     <a class="top" href="#top">Back to top</a>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    padding-block: var(--space-8);
-    border-top: 1px solid var(--border);
+    padding-block: var(--space-6);
+    border-top: 2px solid var(--border-strong);
     font-size: var(--text-sm);
     color: var(--text-muted);
   }
@@ -31,12 +31,15 @@ const year = new Date().getFullYear();
   .meta {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    letter-spacing: 0.04em;
   }
 
   .top {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--text);
     transition: color var(--dur-fast) ease;
   }
 

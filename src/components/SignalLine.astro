@@ -33,46 +33,77 @@ const path = points
 const [anomalyX, anomalyY] = points[anomalyIndex];
 ---
 
-<div class="signal" aria-hidden="true">
-  <svg viewBox={`0 0 ${width} ${height}`} focusable="false">
-    <g class="guides">
-      <line x1="0" x2={width} y1="40" y2="40"></line>
-      <line x1="0" x2={width} y1="84" y2="84"></line>
-      <line x1="0" x2={width} y1="128" y2="128"></line>
-    </g>
-    <path class="trace" d={path} pathLength="1"></path>
-    <g class="flag" transform={`translate(${anomalyX.toFixed(1)} ${anomalyY.toFixed(1)})`}>
-      <circle class="ring" r="14"></circle>
-      <circle class="dot" r="4.5"></circle>
-    </g>
-  </svg>
-</div>
+<figure class="container signal">
+  <div class="plot" role="img" aria-label="A noisy signal over time with one sudden spike circled as an anomaly">
+    <span class="axis axis-y" aria-hidden="true">x(t)</span>
+    <div class="trace-box">
+      <svg viewBox={`0 0 ${width} ${height}`} focusable="false" aria-hidden="true">
+        <path class="trace" d={path} pathLength="1"></path>
+        <g class="flag" transform={`translate(${anomalyX.toFixed(1)} ${anomalyY.toFixed(1)})`}>
+          <circle class="ring" r="14"></circle>
+          <circle class="dot" r="4.5"></circle>
+        </g>
+      </svg>
+    </div>
+    <span class="axis axis-x" aria-hidden="true">t</span>
+  </div>
+  <figcaption class="caption">
+    <strong>Figure 2.</strong> Typical characteristic: one anomaly flagged in a time series.
+  </figcaption>
+</figure>
 
 <style>
   .signal {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+
+  .plot {
+    position: relative;
+    padding: var(--space-6) var(--space-4) var(--space-8) var(--space-12);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    background-position: -1px -1px;
+  }
+
+  .trace-box {
     display: flex;
     justify-content: center;
     overflow: hidden;
-    margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
 
   svg {
     flex: none;
-    width: max(100%, 56rem);
+    width: max(100%, 48rem);
     height: auto;
     overflow: visible;
   }
 
-  .guides line {
-    stroke: var(--border);
-    stroke-width: 1;
-    stroke-dasharray: 2 6;
+  .axis {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .axis-y {
+    top: var(--space-3);
+    left: var(--space-3);
+  }
+
+  .axis-x {
+    right: var(--space-4);
+    bottom: var(--space-2);
   }
 
   .trace {
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--text);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -87,13 +118,15 @@ const [anomalyX, anomalyY] = points[anomalyIndex];
   }
 
   .dot {
-    fill: var(--accent);
+    fill: var(--brand);
+    stroke: var(--text);
+    stroke-width: 1.5;
   }
 
   .ring {
     fill: none;
     stroke: var(--accent);
-    stroke-width: 1.5;
+    stroke-width: 2;
     transform-box: fill-box;
     transform-origin: center;
     animation: pulse 1.4s ease-out 1.6s 2;
@@ -135,7 +168,7 @@ const [anomalyX, anomalyY] = points[anomalyIndex];
 
     .ring {
       animation: none;
-      opacity: 0.35;
+      opacity: 0.5;
     }
   }
 </style>

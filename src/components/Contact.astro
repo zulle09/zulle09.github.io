@@ -1,69 +1,73 @@
 ---
 import Icon from './Icon.astro';
+import Sheet from './Sheet.astro';
 import { cv, presentation, profile, socials } from '../data/profile';
 
 const profileLinks = socials.filter((social) => social.icon !== 'mail');
+const hostOf = (href: string) => new URL(href).host.replace(/^www\./, '') + new URL(href).pathname.replace(/\/$/, '');
 ---
 
-<section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="container inner">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">
-        <span class="index" aria-hidden="true">07</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span>Contact</span>
-      </p>
-      <h2 id="contact-title" class="section-title">Let’s talk.</h2>
-    </div>
-
-    <p class="lede" data-reveal style="--reveal-delay: 50ms">
-      Interested in machine learning, anomaly detection, computer vision, LLM agents or industrial AI? The best way
-      to reach me is by email.
+<Sheet id="contact" label="Support resources">
+  <div class="inner">
+    <p class="lede" data-reveal>
+      Need software built, or an AI solution taken from prototype to production? The best way to reach me is
+      by email.
     </p>
 
-    <a class="email" href={`mailto:${profile.email}`} data-reveal style="--reveal-delay: 100ms">
+    <a class="email" href={`mailto:${profile.email}`} data-reveal style="--reveal-delay: 50ms">
       {profile.email}
     </a>
 
-    <ul class="links" data-reveal style="--reveal-delay: 150ms">
-      {
-        profileLinks.map((social) => (
+    <div class="resources" data-reveal style="--reveal-delay: 100ms">
+      <section aria-labelledby="contact-profiles">
+        <h3 class="label" id="contact-profiles">Profiles</h3>
+        <ul class="rows">
+          {
+            profileLinks.map((social) => (
+              <li>
+                <a class="row" href={social.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name={social.icon} size={18} />
+                  <span class="name">{social.label}</span>
+                  <span class="meta">{hostOf(social.href)}</span>
+                  <Icon name="arrow-up-right" size={16} />
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="contact-docs">
+        <h3 class="label" id="contact-docs">Related documentation</h3>
+        <ul class="rows">
           <li>
-            <a class="btn btn-secondary" href={social.href} target="_blank" rel="noopener noreferrer">
-              <Icon name={social.icon} size={18} />
-              {social.label}
+            <a class="row" href={cv.href} download>
+              <Icon name="download" size={18} />
+              <span class="name">{cv.label}</span>
+              <span class="meta">PDF</span>
+              <Icon name="arrow-down" size={16} />
+            </a>
+          </li>
+          <li>
+            <a class="row" href={presentation.href} target="_blank" rel="noopener noreferrer">
+              <Icon name="file-text" size={18} />
+              <span class="name">{presentation.label}</span>
+              <span class="meta">PDF</span>
+              <Icon name="arrow-up-right" size={16} />
               <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           </li>
-        ))
-      }
-      <li>
-        <a class="btn btn-secondary" href={cv.href} download>
-          <Icon name="download" size={18} />
-          {cv.label}
-          <span class="visually-hidden">(PDF)</span>
-        </a>
-      </li>
-      <li>
-        <a class="btn btn-secondary" href={presentation.href} target="_blank" rel="noopener noreferrer">
-          <Icon name="file-text" size={18} />
-          {presentation.label}
-          <span class="visually-hidden">(PDF, opens in a new tab)</span>
-        </a>
-      </li>
-    </ul>
+        </ul>
+      </section>
+    </div>
   </div>
-</section>
+</Sheet>
 
 <style>
   .inner {
     display: grid;
-    justify-items: start;
     gap: var(--space-6);
-  }
-
-  .section-head {
-    margin-bottom: 0;
   }
 
   .lede {
@@ -74,26 +78,85 @@ const profileLinks = socials.filter((social) => social.icon !== 'mail');
   }
 
   .email {
-    font-size: clamp(1.25rem, 0.5rem + 3.4vw, 2.75rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    justify-self: start;
+    font-size: clamp(1.375rem, 0.6rem + 3.6vw, 3.25rem);
+    font-weight: 800;
+    font-stretch: var(--stretch-heading);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
     overflow-wrap: anywhere;
-    color: var(--accent);
+    color: var(--text);
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
-    text-decoration-color: var(--accent-line);
-    transition: text-decoration-color var(--dur-fast) ease;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--brand);
+    transition: color var(--dur-fast) ease;
   }
 
   .email:hover {
-    text-decoration-color: var(--accent);
+    color: var(--accent);
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
+  .resources {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-6);
+  }
+
+  .resources section {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .rows {
+    border-top: 2px solid var(--border-strong);
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  .rows li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
     gap: var(--space-3);
+    min-height: 3.25rem;
+    padding-inline: var(--space-2);
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+  }
+
+  .row:hover {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .meta {
+    justify-self: end;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-align: right;
+    overflow-wrap: anywhere;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 29.99rem) {
+    .row .meta {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .resources {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

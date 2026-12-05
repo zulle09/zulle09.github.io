@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -28,12 +28,19 @@ const structuredData = {
   url: canonical.href,
   sameAs: socials.filter((social) => social.icon !== 'mail').map((social) => social.href),
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Ca’ Foscari University of Venice' },
-  knowsAbout: ['Machine learning', 'Deep learning', 'Time-series anomaly detection', 'Computer vision', 'LLM agents'],
+  knowsAbout: [
+    'Software development',
+    'Machine learning',
+    'Deep learning',
+    'Time-series anomaly detection',
+    'Computer vision',
+    'LLM agents',
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="en" class="no-js" data-theme="dark">
+<html lang="en" class="no-js" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,12 +48,12 @@ const structuredData = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0b0d10" />
+    <meta name="theme-color" content="#f4f5f3" />
     <script is:inline>
       (function () {
         var root = document.documentElement;
         root.classList.replace('no-js', 'js');
-        var theme = 'dark';
+        var theme = 'light';
         try {
           var saved = localStorage.getItem('theme');
           if (saved === 'light' || saved === 'dark') theme = saved;
@@ -55,7 +62,7 @@ const structuredData = {
         }
         root.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#fafaf9' : '#0b0d10');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d1012' : '#f4f5f3');
       })();
     </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

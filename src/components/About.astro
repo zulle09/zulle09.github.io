@@ -1,39 +1,36 @@
 ---
 import { Picture } from 'astro:assets';
+import Sheet from './Sheet.astro';
 import portrait from '../assets/riccardo.jpg';
 import { profile } from '../data/profile';
 ---
 
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="container grid">
+<Sheet id="about" label="Description">
+  <div class="grid">
     <div class="copy">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">
-          <span class="index" aria-hidden="true">01</span>
-          <span class="rule" aria-hidden="true"></span>
-          <span>About</span>
-        </p>
-        <h2 id="about-title" class="section-title">Research mindset, industrial focus.</h2>
-      </div>
       <div class="prose">
         {
           profile.summary.map((paragraph, index) => (
-            <p data-reveal style={`--reveal-delay: ${(index + 1) * 50}ms`}>
+            <p data-reveal style={`--reveal-delay: ${index * 50}ms`}>
               {paragraph}
             </p>
           ))
         }
       </div>
-      <dl class="facts" data-reveal style="--reveal-delay: 150ms">
-        {
-          profile.facts.map((fact) => (
-            <div>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
+
+      <table class="specs" data-reveal style="--reveal-delay: 100ms">
+        <caption class="label">Key specifications</caption>
+        <tbody>
+          {
+            profile.facts.map((fact) => (
+              <tr>
+                <th scope="row">{fact.label}</th>
+                <td>{fact.value}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
     </div>
 
     <figure class="portrait" data-reveal style="--reveal-delay: 100ms">
@@ -42,14 +39,15 @@ import { profile } from '../data/profile';
         alt={profile.portraitAlt}
         formats={['avif', 'webp']}
         widths={[360, 540, 720]}
-        sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 40vw, min(22rem, 100%)"
+        sizes="(min-width: 64rem) 20rem, (min-width: 48rem) 40vw, min(22rem, 100%)"
         quality="mid"
         loading="lazy"
         decoding="async"
       />
+      <figcaption class="caption"><strong>Figure 3.</strong> {profile.name}.</figcaption>
     </figure>
   </div>
-</section>
+</Sheet>
 
 <style>
   .grid {
@@ -71,46 +69,47 @@ import { profile } from '../data/profile';
     color: var(--text);
   }
 
-  .facts {
-    display: grid;
-    gap: var(--space-4);
-    margin-top: var(--space-8);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--border);
+  .specs {
+    width: 100%;
     max-width: 40rem;
+    margin-top: var(--space-8);
+    border-collapse: collapse;
+    border-top: 2px solid var(--border-strong);
+    border-bottom: 2px solid var(--border-strong);
   }
 
-  .facts div {
-    display: grid;
-    gap: var(--space-1);
+  .specs caption {
+    padding-bottom: var(--space-2);
+    text-align: left;
   }
 
-  dt {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .specs tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .specs th,
+  .specs td {
+    padding: var(--space-3) 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .specs th {
+    width: 9rem;
+    padding-right: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--text-muted);
   }
 
-  dd {
+  .specs td {
     font-weight: 500;
   }
 
   .portrait {
-    position: relative;
-    isolation: isolate;
-    width: min(100%, 22rem);
-  }
-
-  .portrait::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 1px solid var(--accent-line);
-    border-radius: var(--radius-lg);
-    transform: translate(0.875rem, 0.875rem);
+    display: grid;
+    gap: var(--space-3);
+    width: min(100%, 20rem);
   }
 
   .portrait :global(img) {
@@ -118,24 +117,18 @@ import { profile } from '../data/profile';
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
   }
 
   @media (min-width: 48rem) {
     .grid {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: var(--space-16);
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-12);
     }
 
     .portrait {
       justify-self: end;
-      margin-right: 0.875rem;
-    }
-
-    .facts {
-      grid-template-columns: 1fr;
     }
   }
 </style>

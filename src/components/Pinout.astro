@@ -1,0 +1,291 @@
+---
+import { part, pinout, type Pin } from '../data/profile';
+
+const isPower = (pin: Pin) => pin.name === 'VCC' || pin.name === 'GND';
+
+// Power pins light first, then the inputs, then the outputs: one pass of the signal through the part.
+const delayFor = (pin: Pin, position: number, side: 'in' | 'out') => {
+  if (isPower(pin)) return 200;
+  return side === 'in' ? 550 + position * 110 : 1350 + (position - 1) * 110;
+};
+---
+
+<figure class="pinout">
+  <div class="package">
+    <ol class="pins pins-in" aria-label="Inputs">
+      {
+        pinout.inputs.map((pin, position) => (
+          <li class:list={['pin', { power: isPower(pin) }]} style={`--delay: ${delayFor(pin, position, 'in')}ms`}>
+            <span class="lead">
+              <span class="pin-no">{pin.number}</span>
+            </span>
+            <span class="pin-text">
+              <span class="pin-name">{pin.name}</span>
+              <span class="pin-desc">{pin.description}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="chip" aria-hidden="true">
+      <span class="pin-one"></span>
+      <svg class="chip-mark" viewBox="17 27 67 46" focusable="false">
+        <path
+          d="M22 68V48Q22 32 38 32H62L40 68H62"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <rect class="chip-cursor" x="72" y="28" width="11" height="44"></rect>
+      </svg>
+      <span class="chip-part">{part.number}</span>
+    </div>
+
+    <ol class="pins pins-out" aria-label="Outputs">
+      {
+        pinout.outputs.map((pin, position) => (
+          <li class:list={['pin', { power: isPower(pin) }]} style={`--delay: ${delayFor(pin, position, 'out')}ms`}>
+            <span class="lead">
+              <span class="pin-no">{pin.number}</span>
+            </span>
+            <span class="pin-text">
+              <span class="pin-name">{pin.name}</span>
+              <span class="pin-desc">{pin.description}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <figcaption class="caption">
+    <strong>Figure 1.</strong> {part.number} pin configuration, top view: what goes in on the left, what ships
+    on the right.
+  </figcaption>
+</figure>
+
+<style>
+  .pinout {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .package {
+    --lead: 1rem;
+    --body-w: 3.25rem;
+    --row: 4.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--body-w) minmax(0, 1fr);
+    grid-template-rows: repeat(5, minmax(var(--row), auto));
+    padding-block: var(--space-2);
+  }
+
+  .pins {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .pins-in {
+    grid-column: 1;
+  }
+
+  .pins-out {
+    grid-column: 3;
+  }
+
+  .pin {
+    display: grid;
+    align-items: center;
+  }
+
+  .pins-in .pin {
+    grid-template-columns: minmax(0, 1fr) var(--lead);
+    grid-template-areas: 'text lead';
+    text-align: right;
+  }
+
+  .pins-out .pin {
+    grid-template-columns: var(--lead) minmax(0, 1fr);
+    grid-template-areas: 'lead text';
+  }
+
+  .lead {
+    grid-area: lead;
+    position: relative;
+    height: 0.625rem;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+  }
+
+  .pins-in .lead {
+    border-right: 0;
+  }
+
+  .pins-out .lead {
+    border-left: 0;
+  }
+
+  .lead::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--brand);
+    transform-origin: left;
+  }
+
+  .pin-no {
+    position: absolute;
+    bottom: calc(100% + 0.125rem);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--text-muted);
+  }
+
+  .pins-in .pin-no {
+    right: 0.125rem;
+  }
+
+  .pins-out .pin-no {
+    left: 0.125rem;
+  }
+
+  .pin-text {
+    grid-area: text;
+    display: grid;
+    padding-inline: var(--space-2);
+  }
+
+  .pin-name {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .power .pin-name {
+    color: var(--text-muted);
+  }
+
+  .pin-desc {
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+
+  .chip {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--space-3);
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+  }
+
+  .chip::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    width: 1.25rem;
+    height: 0.625rem;
+    border: 2px solid var(--border-strong);
+    border-top: 0;
+    border-radius: 0 0 999px 999px;
+    background: var(--bg);
+    transform: translateX(-50%);
+  }
+
+  .pin-one {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.5rem;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  .chip-mark {
+    width: 1.75rem;
+    height: auto;
+    overflow: visible;
+    color: var(--text);
+  }
+
+  .chip-cursor {
+    fill: var(--brand);
+  }
+
+  .chip-part {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    writing-mode: vertical-rl;
+  }
+
+  @media (min-width: 30rem) {
+    .package {
+      --lead: 1.5rem;
+      --body-w: 5rem;
+    }
+
+    .pin-text {
+      padding-inline: var(--space-3);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .package {
+      --lead: 1.75rem;
+      --body-w: 6.5rem;
+      --row: 4rem;
+    }
+
+    .chip-mark {
+      width: 3rem;
+    }
+
+    .chip-part {
+      font-size: var(--text-sm);
+      writing-mode: horizontal-tb;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .package {
+      --lead: 2rem;
+      --body-w: 8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lead::after {
+      transform: scaleX(0);
+      animation: charge 450ms var(--ease-out) var(--delay) forwards;
+    }
+
+    .chip-cursor {
+      opacity: 0.25;
+      animation: power-on 1ms linear 1150ms forwards;
+    }
+  }
+
+  @keyframes charge {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes power-on {
+    to {
+      opacity: 1;
+    }
+  }
+</style>

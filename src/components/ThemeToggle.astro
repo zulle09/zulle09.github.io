@@ -25,7 +25,7 @@ import Icon from './Icon.astro';
 <script>
   type Theme = 'dark' | 'light';
 
-  const themeColors: Record<Theme, string> = { dark: '#0b0d10', light: '#fafaf9' };
+  const themeColors: Record<Theme, string> = { dark: '#0d1012', light: '#f4f5f3' };
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -39,7 +39,7 @@ import Icon from './Icon.astro';
     );
   }
 
-  applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
   button?.addEventListener('click', () => {
     const next: Theme = root.dataset.theme === 'light' ? 'dark' : 'light';
